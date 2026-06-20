@@ -20,6 +20,8 @@ import PresentationModeTab from './components/PresentationModeTab';
 import RealTimeConsoleTab from './components/RealTimeConsoleTab';
 import ProjectPlanTab from './components/ProjectPlanTab';
 
+import BrandSettingsTab from './components/BrandSettingsTab';
+
 // Importing additional icons for dashboard metrics
 import { RefreshCcw, Activity, ShieldCheck, Clock, Layers } from 'lucide-react';
 
@@ -36,10 +38,34 @@ export default function App() {
     "GÜVENLİK: SSL soketi ve Firestore replikasyon akışları başlatıldı."
   ]);
 
-  // Project Information states
-  const [projectName, setProjectName] = useState("AI Destekli Kariyer Danışmanlık Platformu");
-  const [projectDesc, setProjectDesc] = useState("Yapay zeka analiz gücüyle desteklenen, öğrencilerin doğru kariyer planlaması yapmasına ve rehberlik almasına yardımcı olan yenilikçi e-öğrenim ve gelişim platformu.");
-  const [projectTags, setProjectTags] = useState<string[]>(["#AI", "#Kariyer", "#Danışmanlık", "#Web", "#Mobil"]);
+  // Project Information states (synchronized with localStorage)
+  const [projectName, setProjectName] = useState(() => {
+    return localStorage.getItem('novas_project_name') || "AI Destekli Kariyer Danışmanlık Platformu";
+  });
+  const [projectDesc, setProjectDesc] = useState(() => {
+    return localStorage.getItem('novas_project_desc') || "Yapay zeka analiz gücüyle desteklenen, öğrencilerin doğru kariyer planlaması yapmasına ve rehberlik almasına yardımcı olan yenilikçi e-öğrenim ve gelişim platformu.";
+  });
+  const [projectTags, setProjectTags] = useState<string[]>(() => {
+    const saved = localStorage.getItem('novas_project_tags');
+    return saved ? JSON.parse(saved) : ["#AI", "#Kariyer", "#Danışmanlık", "#Web", "#Mobil"];
+  });
+
+  // Brand / Site Appearance settings
+  const [siteLogoText, setSiteLogoText] = useState(() => {
+    return localStorage.getItem('novas_site_logo_text') || "Nexus Girişim";
+  });
+  const [siteTagline, setSiteTagline] = useState(() => {
+    return localStorage.getItem('novas_site_tagline') || "YÖNETİM PANELİ V4.0";
+  });
+  const [siteIconText, setSiteIconText] = useState(() => {
+    return localStorage.getItem('novas_site_icon_text') || "AI";
+  });
+  const [siteFooterText, setSiteFooterText] = useState(() => {
+    return localStorage.getItem('novas_site_footer_text') || "AI Girişim Takım Lideri Platformu © 2026";
+  });
+  const [brandColorTheme, setBrandColorTheme] = useState(() => {
+    return localStorage.getItem('novas_brand_color_theme') || 'amber';
+  });
 
   // Model states (loaded from data with safe localStorage persistence)
   const [members, setMembers] = useState<TeamMember[]>(() => {
@@ -83,6 +109,38 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('novas_tasks', JSON.stringify(tasks));
   }, [tasks]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_project_name', projectName);
+  }, [projectName]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_project_desc', projectDesc);
+  }, [projectDesc]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_project_tags', JSON.stringify(projectTags));
+  }, [projectTags]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_site_logo_text', siteLogoText);
+  }, [siteLogoText]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_site_tagline', siteTagline);
+  }, [siteTagline]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_site_icon_text', siteIconText);
+  }, [siteIconText]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_site_footer_text', siteFooterText);
+  }, [siteFooterText]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_brand_color_theme', brandColorTheme);
+  }, [brandColorTheme]);
 
   // Time stamp state
   const [currentTimeStr, setCurrentTimeStr] = useState<string>("");
@@ -379,6 +437,26 @@ export default function App() {
           </div>
         );
 
+      case 'brand-settings':
+        return (
+          <div className="max-w-5xl mx-auto">
+            <BrandSettingsTab
+              siteLogoText={siteLogoText}
+              setSiteLogoText={setSiteLogoText}
+              siteTagline={siteTagline}
+              setSiteTagline={setSiteTagline}
+              siteIconText={siteIconText}
+              setSiteIconText={setSiteIconText}
+              siteFooterText={siteFooterText}
+              setSiteFooterText={setSiteFooterText}
+              brandColorTheme={brandColorTheme}
+              setBrandColorTheme={setBrandColorTheme}
+              projectName={projectName}
+              setProjectName={setProjectName}
+            />
+          </div>
+        );
+
       default:
         return null;
     }
@@ -395,6 +473,9 @@ export default function App() {
         completedTasksCount={completedTasks}
         totalTasksCount={totalTasks}
         isSimulating={isSimulating}
+        siteLogoText={siteLogoText}
+        siteTagline={siteTagline}
+        brandColorTheme={brandColorTheme}
       />
 
       {/* Main Panel Area containing sliding gap content */}
@@ -412,6 +493,7 @@ export default function App() {
                activeTab === 'tasks' ? 'Görev Dağıtımı & Proje Planı' : 
                activeTab === 'outputs' ? 'Proje Geliştirme Çıktıları' : 
                activeTab === 'presentation' ? 'Restoratif Sunum Slayt Odası' : 
+               activeTab === 'brand-settings' ? 'Marka & Arayüz Logo Konfigüratörü' :
                'Sistem İzleme Frekans Konsolu'}
             </h1>
           </div>
@@ -446,6 +528,8 @@ export default function App() {
                     description={projectDesc} 
                     tags={projectTags} 
                     onSave={handleSaveProjectInfo}
+                    siteIconText={siteIconText}
+                    brandColorTheme={brandColorTheme}
                   />
                 </div>
                 <div className="xl:col-span-4">
@@ -467,7 +551,7 @@ export default function App() {
 
         {/* Footer info brand */}
         <footer className="mx-8 py-5 border-t border-[#262626] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#525252] font-mono">
-          <span>AI Girişim Takım Lideri Platformu © 2026</span>
+          <span>{siteFooterText}</span>
           <div className="flex items-center gap-3 mt-2 sm:mt-0">
             <span className="hover:text-white cursor-pointer transition-colors">Kullanım Şartları</span>
             <span>•</span>

@@ -6,9 +6,18 @@ interface ProjectHeaderProps {
   description: string;
   tags: string[];
   onSave: (newName: string, newDesc: string, newTags: string[]) => void;
+  siteIconText?: string;
+  brandColorTheme?: string;
 }
 
-export default function ProjectHeaderCard({ name, description, tags, onSave }: ProjectHeaderProps) {
+export default function ProjectHeaderCard({ 
+  name, 
+  description, 
+  tags, 
+  onSave,
+  siteIconText = "AI",
+  brandColorTheme = "amber"
+}: ProjectHeaderProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editedName, setEditedName] = useState(name);
   const [editedDesc, setEditedDesc] = useState(description);
@@ -31,11 +40,23 @@ export default function ProjectHeaderCard({ name, description, tags, onSave }: P
     setIsEditing(false);
   };
 
+  const getAccentClass = (theme: string) => {
+    switch (theme) {
+      case 'cyan': return 'text-cyan-500 border-cyan-500/25';
+      case 'emerald': return 'text-emerald-500 border-emerald-500/25';
+      case 'rose': return 'text-rose-500 border-rose-500/25';
+      case 'purple': return 'text-purple-500 border-purple-500/25';
+      default: return 'text-amber-500 border-amber-500/25';
+    }
+  };
+
+  const accentClass = getAccentClass(brandColorTheme);
+
   return (
     <div className="bg-[#111111] p-6 rounded-2xl border border-[#262626] shadow-xl flex items-start gap-4">
       {/* Brand Icon Holder */}
-      <div className="w-14 h-14 bg-[#171717] border border-[#262626] rounded-2xl flex items-center justify-center font-serif text-2xl font-bold italic text-amber-500 tracking-wider shrink-0 shadow-lg">
-        AI
+      <div className={`w-14 h-14 bg-[#171717]/60 border ${accentClass} rounded-2xl flex items-center justify-center font-serif text-2xl font-bold italic tracking-wider shrink-0 shadow-lg`}>
+        {siteIconText}
       </div>
 
       {/* Title & Description Column */}

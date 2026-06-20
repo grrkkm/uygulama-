@@ -20,6 +20,9 @@ interface SidebarProps {
   completedTasksCount: number;
   totalTasksCount: number;
   isSimulating: boolean;
+  siteLogoText?: string;
+  siteTagline?: string;
+  brandColorTheme?: string;
 }
 
 export default function Sidebar({ 
@@ -28,7 +31,10 @@ export default function Sidebar({
   completionRate,
   completedTasksCount,
   totalTasksCount,
-  isSimulating
+  isSimulating,
+  siteLogoText = "Nexus Girişim",
+  siteTagline = "YÖNETİM PANELİ V4.0",
+  brandColorTheme = "amber"
 }: SidebarProps) {
   
   const menuItems = [
@@ -38,14 +44,28 @@ export default function Sidebar({
     { id: 'outputs', name: 'Tüm Çıktılar', icon: FolderOpen },
     { id: 'presentation', name: 'Sunum Modu', icon: Presentation },
     { id: 'realtime', name: 'Canlı Kontrol Paneli', icon: Activity },
+    { id: 'brand-settings', name: 'Logo & Site Ayarları', icon: Settings },
   ];
+
+  // Map theme to Tailwind classes
+  const getThemeClasses = (theme: string) => {
+    switch (theme) {
+      case 'cyan': return { textSelected: 'text-cyan-500', bgSelected: 'bg-cyan-500', strokeSelected: 'stroke-[#06b6d4]' };
+      case 'emerald': return { textSelected: 'text-emerald-500', bgSelected: 'bg-emerald-500', strokeSelected: 'stroke-[#10b981]' };
+      case 'rose': return { textSelected: 'text-rose-500', bgSelected: 'bg-rose-500', strokeSelected: 'stroke-[#f43f5e]' };
+      case 'purple': return { textSelected: 'text-purple-500', bgSelected: 'bg-purple-500', strokeSelected: 'stroke-[#a855f7]' };
+      default: return { textSelected: 'text-amber-500', bgSelected: 'bg-amber-500', strokeSelected: 'stroke-[#f59e0b]' };
+    }
+  };
+
+  const themeClasses = getThemeClasses(brandColorTheme);
 
   return (
     <aside className="w-64 bg-[#0A0A0A] text-[#E0E0E0] flex flex-col justify-between h-screen fixed top-0 left-0 border-r border-[#262626] shadow-2xl z-30">
       {/* Brand Logotype */}
       <div className="p-6 border-b border-[#262626] flex flex-col">
-        <h1 className="text-2xl font-serif italic text-white tracking-tight">Nexus Girişim</h1>
-        <p className="text-[10px] uppercase tracking-widest text-[#737373] mt-1 font-mono">YÖNETİM PANELİ V4.0</p>
+        <h1 className="text-2xl font-serif italic text-white tracking-tight truncate">{siteLogoText}</h1>
+        <p className="text-[10px] uppercase tracking-widest text-[#737373] mt-1 font-mono truncate">{siteTagline}</p>
       </div>
 
       {/* Menu Options */}
@@ -67,10 +87,10 @@ export default function Sidebar({
               }`}
             >
               <span className={`w-2 h-2 rounded-full shrink-0 transition-transform ${
-                isActive ? 'bg-[#f59e0b]' : 'bg-transparent border border-[#525252]'
+                isActive ? themeClasses.bgSelected : 'bg-transparent border border-[#525252]'
               }`} />
-              <Icon size={14} className={`shrink-0 ${isActive ? 'text-[#f59e0b]' : 'text-[#737373]'}`} />
-              <span className="flex-1">{item.name}</span>
+              <Icon size={14} className={`shrink-0 ${isActive ? themeClasses.textSelected : 'text-[#737373]'}`} />
+              <span className="flex-1 truncate">{item.name}</span>
               {item.id === 'realtime' && isSimulating && (
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               )}
@@ -101,7 +121,7 @@ export default function Sidebar({
                 cx="40"
                 cy="40"
                 r="34"
-                className="stroke-[#f59e0b] transition-all duration-1000 ease-out-back"
+                className={`${themeClasses.strokeSelected} transition-all duration-1000 ease-out-back`}
                 strokeWidth="5"
                 fill="transparent"
                 strokeDasharray={2 * Math.PI * 34}
