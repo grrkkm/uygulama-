@@ -1,0 +1,6 @@
+{
+  "name": "Takım Lideri Paneli",
+  "description": "Projeleri yönetebileceğiniz, canlı aktivite akışlı ve sunum modlu interaktif takım kontrol paneli.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

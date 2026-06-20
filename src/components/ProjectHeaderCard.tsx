@@ -1,0 +1,134 @@
+import React, { useState } from 'react';
+import { Edit2, Check, X, ShieldAlert } from 'lucide-react';
+
+interface ProjectHeaderProps {
+  name: string;
+  description: string;
+  tags: string[];
+  onSave: (newName: string, newDesc: string, newTags: string[]) => void;
+}
+
+export default function ProjectHeaderCard({ name, description, tags, onSave }: ProjectHeaderProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedName, setEditedName] = useState(name);
+  const [editedDesc, setEditedDesc] = useState(description);
+  const [editedTagsString, setEditedTagsString] = useState(tags.join(', '));
+
+  const handleSave = () => {
+    const parsedTags = editedTagsString
+      .split(',')
+      .map(t => t.trim())
+      .filter(t => t.length > 0)
+      .map(t => t.startsWith('#') ? t : `#${t}`);
+    onSave(editedName, editedDesc, parsedTags);
+    setIsEditing(false);
+  };
+
+  const handleCancel = () => {
+    setEditedName(name);
+    setEditedDesc(description);
+    setEditedTagsString(tags.join(', '));
+    setIsEditing(false);
+  };
+
+  return (
+    <div className="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl flex items-start gap-4">
+      {/* Brand Icon Holder */}
+      <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center font-display text-2xl font-bold text-white tracking-wider shrink-0 shadow-lg shadow-indigo-600/30">
+        AI
+      </div>
+
+      {/* Title & Description Column */}
+      <div className="flex-1">
+        {isEditing ? (
+          <div className="space-y-3">
+            <div>
+              <label className="block text-[10px] uppercase font-bold text-slate-400 font-mono mb-1">
+                Proje Adı
+              </label>
+              <input
+                type="text"
+                value={editedName}
+                onChange={(e) => setEditedName(e.target.value)}
+                className="w-full bg-slate-800 text-white border border-indigo-500/50 rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-indigo-400"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase font-bold text-slate-400 font-mono mb-1">
+                Proje Açıklaması
+              </label>
+              <textarea
+                value={editedDesc}
+                onChange={(e) => setEditedDesc(e.target.value)}
+                rows={2}
+                className="w-full bg-slate-800 text-white border border-indigo-500/50 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-400"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[10px] uppercase font-bold text-slate-400 font-mono mb-1">
+                Etiketler (Virgülle ayırın)
+              </label>
+              <input
+                type="text"
+                value={editedTagsString}
+                onChange={(e) => setEditedTagsString(e.target.value)}
+                className="w-full bg-slate-800 text-white border border-indigo-500/50 rounded-lg px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-indigo-400"
+                placeholder="AI, Kariyer, Web"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 mt-2">
+              <button
+                onClick={handleSave}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold transition"
+              >
+                <Check size={14} />
+                <span>Kaydet</span>
+              </button>
+              <button
+                onClick={handleCancel}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-xs font-semibold transition"
+              >
+                <X size={14} />
+                <span>İptal</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-lg font-bold text-white tracking-tight font-display">
+                {name}
+              </h2>
+              <button
+                onClick={() => setIsEditing(true)}
+                className="p-1.5 hover:bg-slate-800 text-slate-400 hover:text-white rounded-lg transition-transform hover:scale-105"
+                title="Projeyi Düzenle"
+              >
+                <Edit2 size={13} />
+              </button>
+            </div>
+
+            <p className="text-xs text-slate-400 font-normal mt-1 border-b border-dashed border-slate-800/80 pb-3">
+              {description}
+            </p>
+
+            {/* Tags list */}
+            <div className="flex flex-wrap gap-1.5 mt-3">
+              {tags.map((tag, idx) => (
+                <span 
+                  key={idx} 
+                  className="px-2 py-0.5 text-[10px] bg-slate-800 text-indigo-300 font-medium font-mono rounded-md hover:bg-indigo-950/40 hover:text-indigo-200 transition-colors cursor-pointer"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
