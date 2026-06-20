@@ -68,18 +68,18 @@ export default function TeamMembersSection({
   };
 
   return (
-    <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl flex flex-col h-full">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+    <div className="bg-[#111111] p-5 rounded-2xl border border-[#262626] shadow-xl flex flex-col h-full">
+      <div className="flex items-center justify-between border-b border-[#262626] pb-3 mb-4">
         <div>
-          <h3 className="text-xs font-bold text-slate-100 tracking-wider font-display uppercase">
+          <h3 className="text-xs font-bold text-white tracking-wider font-mono uppercase">
             TAKIM ÜYELERİ VE GÖREV DAĞILIMI
           </h3>
-          <p className="text-[10px] text-slate-400 font-normal">Takımın aktif rolleri ve katılım raporu</p>
+          <p className="text-[10px] text-[#737373] font-normal">Takımın aktif rolleri ve katılım raporu</p>
         </div>
         
         <button
           onClick={() => setIsAdding(!isAdding)}
-          className="flex items-center gap-1 px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition"
+          className="flex items-center gap-1 px-2.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-black rounded-lg text-xs font-semibold transition"
         >
           <Plus size={12} />
           <span>Ekle</span>
@@ -88,8 +88,8 @@ export default function TeamMembersSection({
 
       {/* Add New Team Member form */}
       {isAdding && (
-        <form onSubmit={handleCreate} className="bg-slate-800/80 border border-indigo-500/30 p-4 rounded-xl mb-4 space-y-3">
-          <p className="text-xs font-bold text-white mb-1">Yeni Takım Üyesi</p>
+        <form onSubmit={handleCreate} className="bg-[#171717] border border-[#262626] p-4 rounded-xl mb-4 space-y-3">
+          <p className="text-xs font-bold text-white mb-1 font-mono">YENİ TAKIM ÜYESİ</p>
           
           <div>
             <input
@@ -97,7 +97,7 @@ export default function TeamMembersSection({
               placeholder="Ad Soyad"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              className="w-full bg-slate-900 text-white border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-indigo-500"
+              className="w-full bg-[#0A0A0A] text-white border border-[#262626] rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-amber-500"
               required
             />
           </div>
@@ -108,7 +108,7 @@ export default function TeamMembersSection({
               placeholder="Görev/Rol (Örn: Geliştirici)"
               value={newRole}
               onChange={(e) => setNewRole(e.target.value)}
-              className="w-full bg-slate-900 text-white border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-indigo-500"
+              className="w-full bg-[#0A0A0A] text-white border border-[#262626] rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-amber-500"
               required
             />
           </div>
@@ -117,7 +117,7 @@ export default function TeamMembersSection({
             <select
               value={newStatus}
               onChange={(e) => setNewStatus(e.target.value as any)}
-              className="flex-1 bg-slate-900 text-white border border-slate-700 rounded-lg px-2 py-1 text-xs focus:outline-none"
+              className="flex-1 bg-[#0A0A0A] text-white border border-[#262626] rounded-lg px-2 py-1 text-xs focus:outline-none"
             >
               <option value="Devam Ediyor">Devam Ediyor</option>
               <option value="Tamamlandı">Tamamlandı</option>
@@ -126,7 +126,7 @@ export default function TeamMembersSection({
             
             <button
               type="submit"
-              className="px-3 py-1 bg-indigo-600 text-white text-xs font-semibold rounded-lg hover:bg-indigo-500 transition"
+              className="px-3 py-1 bg-amber-500 text-black text-xs font-bold rounded-lg hover:bg-amber-400 transition"
             >
               Kaydet
             </button>
@@ -142,7 +142,7 @@ export default function TeamMembersSection({
           return (
             <div 
               key={member.id} 
-              className="p-3 bg-slate-950/40 rounded-xl border border-slate-800 hover:border-slate-700/80 transition-all flex items-center justify-between gap-3 group/item"
+              className="p-3 bg-[#171717]/40 rounded-xl border border-[#262626] hover:border-[#404040] transition-all flex items-center justify-between gap-3 group/item"
             >
               {isEditing ? (
                 <div className="flex-1 space-y-2">
@@ -150,19 +150,19 @@ export default function TeamMembersSection({
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full bg-slate-800 text-white border border-slate-600 rounded px-2 py-0.5 text-xs focus:outline-none"
+                    className="w-full bg-[#0A0A0A] text-white border border-[#262626] rounded px-2 py-0.5 text-xs focus:outline-none"
                   />
                   <input
                     type="text"
                     value={editRole}
                     onChange={(e) => setEditRole(e.target.value)}
-                    className="w-full bg-slate-800 text-slate-300 border border-slate-600 rounded px-2 py-0.5 text-xs focus:outline-none"
+                    className="w-full bg-[#0A0A0A] text-[#A3A3A3] border border-[#262626] rounded px-2 py-0.5 text-xs focus:outline-none"
                   />
                   <div className="flex gap-2 text-xs">
                     <select
                       value={editStatus}
                       onChange={(e) => setEditStatus(e.target.value as any)}
-                      className="bg-slate-800 text-white border border-slate-600 rounded px-1.5 py-0.5"
+                      className="bg-[#0A0A0A] text-white border border-[#262626] rounded px-1.5 py-0.5"
                     >
                       <option value="Tamamlandı">Tamamlandı</option>
                       <option value="Devam Ediyor">Devam Ediyor</option>
@@ -173,11 +173,11 @@ export default function TeamMembersSection({
                       value={editDate}
                       onChange={(e) => setEditDate(e.target.value)}
                       placeholder="Son Teslim"
-                      className="w-24 bg-slate-800 text-white border border-slate-600 rounded px-1.5 py-0.5"
+                      className="w-24 bg-[#0A0A0A] text-white border border-[#262626] rounded px-1.5 py-0.5"
                     />
                     <button
                       onClick={() => saveEdit(member.id)}
-                      className="bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-0.5 rounded"
+                      className="bg-amber-500 hover:bg-amber-400 text-black font-semibold px-2 py-0.5 rounded"
                     >
                       OK
                     </button>
@@ -187,7 +187,7 @@ export default function TeamMembersSection({
                 <>
                   <div className="flex items-center gap-3 min-w-0">
                     {/* Index Bullet Number */}
-                    <span className="w-5 h-5 flex items-center justify-center font-mono text-[11px] font-bold bg-slate-800 text-indigo-400 rounded-full shrink-0">
+                    <span className="w-5 h-5 flex items-center justify-center font-mono text-[10px] font-bold bg-[#262626]/80 text-[#f59e0b] rounded-full shrink-0">
                       {index + 1}
                     </span>
 
@@ -196,15 +196,15 @@ export default function TeamMembersSection({
                       src={member.photo}
                       alt={member.name}
                       referrerPolicy="no-referrer"
-                      className="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 select-none shrink-0"
+                      className="w-9 h-9 rounded-full bg-[#111111] border border-[#262626] select-none shrink-0"
                     />
 
                     {/* Member Details */}
                     <div className="min-w-0">
-                      <span className="text-xs font-semibold text-slate-100 block truncate hover:text-indigo-300 transition-colors">
+                      <span className="text-xs font-semibold text-white block truncate hover:text-[#f59e0b] transition-colors">
                         {member.name}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-medium block truncate">
+                      <span className="text-[10px] text-[#737373] font-medium block truncate">
                         {member.role}
                       </span>
                     </div>
@@ -213,28 +213,28 @@ export default function TeamMembersSection({
                   {/* Status Badges & Controls */}
                   <div className="flex flex-col items-end gap-1.5 shrink-0 text-right">
                     <div className="flex items-center gap-1.5">
-                      <span className={`px-1.5 py-0.5 text-[9px] font-bold rounded-md ${
+                      <span className={`px-2 py-0.5 text-[9px] font-bold rounded ${
                         member.status === 'Tamamlandı' 
-                          ? 'bg-emerald-500/10 text-emerald-400' 
+                          ? 'bg-green-500/10 text-green-500 border border-green-500/20' 
                           : member.status === 'Devam Ediyor'
-                          ? 'bg-indigo-500/10 text-indigo-400'
-                          : 'bg-slate-500/10 text-slate-400'
+                          ? 'bg-amber-500/10 text-[#f59e0b] border border-amber-500/20'
+                          : 'bg-zinc-800 text-zinc-400 border border-zinc-700/40'
                       }`}>
-                        {member.status}
+                        {member.status.toUpperCase()}
                       </span>
                       
                       {/* Action items shown on hover */}
                       <div className="opacity-0 group-hover/item:opacity-100 flex items-center gap-1 transition-opacity">
                         <button
                           onClick={() => startEdit(member)}
-                          className="p-1 hover:bg-slate-800 text-slate-400 hover:text-white rounded"
+                          className="p-1 hover:bg-[#262626] text-[#A3A3A3] hover:text-white rounded"
                           title="Düzelt"
                         >
                           <Edit2 size={10} />
                         </button>
                         <button
                           onClick={() => onDeleteMember(member.id)}
-                          className="p-1 hover:bg-red-950/40 text-slate-400 hover:text-red-400 rounded"
+                          className="p-1 hover:bg-neutral-800 text-[#A3A3A3] hover:text-red-400 rounded"
                           title="Sil"
                         >
                           <Trash2 size={10} />
@@ -242,7 +242,7 @@ export default function TeamMembersSection({
                       </div>
                     </div>
 
-                    <span className="text-[9px] text-slate-500 font-mono">
+                    <span className="text-[9px] text-[#525252] font-mono">
                       S.T: {member.lastDeliveryDate}
                     </span>
                   </div>

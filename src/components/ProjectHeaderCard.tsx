@@ -32,9 +32,9 @@ export default function ProjectHeaderCard({ name, description, tags, onSave }: P
   };
 
   return (
-    <div className="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl flex items-start gap-4">
+    <div className="bg-[#111111] p-6 rounded-2xl border border-[#262626] shadow-xl flex items-start gap-4">
       {/* Brand Icon Holder */}
-      <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center font-display text-2xl font-bold text-white tracking-wider shrink-0 shadow-lg shadow-indigo-600/30">
+      <div className="w-14 h-14 bg-[#171717] border border-[#262626] rounded-2xl flex items-center justify-center font-serif text-2xl font-bold italic text-amber-500 tracking-wider shrink-0 shadow-lg">
         AI
       </div>
 
@@ -43,38 +43,38 @@ export default function ProjectHeaderCard({ name, description, tags, onSave }: P
         {isEditing ? (
           <div className="space-y-3">
             <div>
-              <label className="block text-[10px] uppercase font-bold text-slate-400 font-mono mb-1">
+              <label className="block text-[10px] uppercase font-bold text-[#737373] font-mono mb-1">
                 Proje Adı
               </label>
               <input
                 type="text"
                 value={editedName}
                 onChange={(e) => setEditedName(e.target.value)}
-                className="w-full bg-slate-800 text-white border border-indigo-500/50 rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-indigo-400"
+                className="w-full bg-[#171717] text-white border border-[#262626] rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-[#f59e0b]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase font-bold text-slate-400 font-mono mb-1">
+              <label className="block text-[10px] uppercase font-bold text-[#737373] font-mono mb-1">
                 Proje Açıklaması
               </label>
               <textarea
                 value={editedDesc}
                 onChange={(e) => setEditedDesc(e.target.value)}
                 rows={2}
-                className="w-full bg-slate-800 text-white border border-indigo-500/50 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-400"
+                className="w-full bg-[#171717] text-white border border-[#262626] rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-[#f59e0b]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase font-bold text-slate-400 font-mono mb-1">
+              <label className="block text-[10px] uppercase font-bold text-[#737373] font-mono mb-1">
                 Etiketler (Virgülle ayırın)
               </label>
               <input
                 type="text"
                 value={editedTagsString}
                 onChange={(e) => setEditedTagsString(e.target.value)}
-                className="w-full bg-slate-800 text-white border border-indigo-500/50 rounded-lg px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-indigo-400"
+                className="w-full bg-[#171717] text-white border border-[#262626] rounded-lg px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-[#f59e0b]"
                 placeholder="AI, Kariyer, Web"
               />
             </div>
@@ -82,36 +82,36 @@ export default function ProjectHeaderCard({ name, description, tags, onSave }: P
             <div className="flex items-center gap-2 mt-2">
               <button
                 onClick={handleSave}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-black rounded-lg text-xs font-semibold transition font-mono"
               >
                 <Check size={14} />
-                <span>Kaydet</span>
+                <span>KAYDET</span>
               </button>
               <button
                 onClick={handleCancel}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-xs font-semibold transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#171717] hover:bg-zinc-800 text-white rounded-lg text-xs font-semibold transition border border-[#262626] font-mono"
               >
                 <X size={14} />
-                <span>İptal</span>
+                <span>İPTAL</span>
               </button>
             </div>
           </div>
         ) : (
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-lg font-bold text-white tracking-tight font-display">
+              <h2 className="text-xl font-serif italic text-white tracking-tight">
                 {name}
               </h2>
               <button
                 onClick={() => setIsEditing(true)}
-                className="p-1.5 hover:bg-slate-800 text-slate-400 hover:text-white rounded-lg transition-transform hover:scale-105"
+                className="p-1.5 hover:bg-[#171717] text-[#A3A3A3] hover:text-white rounded-lg transition-transform hover:scale-105"
                 title="Projeyi Düzenle"
               >
                 <Edit2 size={13} />
               </button>
             </div>
 
-            <p className="text-xs text-slate-400 font-normal mt-1 border-b border-dashed border-slate-800/80 pb-3">
+            <p className="text-xs text-[#A3A3A3] font-normal mt-1 border-b border-dashed border-[#262626] pb-3 leading-relaxed">
               {description}
             </p>
 
@@ -120,7 +120,7 @@ export default function ProjectHeaderCard({ name, description, tags, onSave }: P
               {tags.map((tag, idx) => (
                 <span 
                   key={idx} 
-                  className="px-2 py-0.5 text-[10px] bg-slate-800 text-indigo-300 font-medium font-mono rounded-md hover:bg-indigo-950/40 hover:text-indigo-200 transition-colors cursor-pointer"
+                  className="px-2 py-0.5 text-[10px] bg-[#171717] border border-[#262626] text-[#A3A3A3] hover:text-amber-500 hover:border-amber-500/30 font-medium font-mono rounded-md transition-colors cursor-pointer"
                 >
                   {tag}
                 </span>

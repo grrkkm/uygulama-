@@ -41,12 +41,48 @@ export default function App() {
   const [projectDesc, setProjectDesc] = useState("Yapay zeka analiz gücüyle desteklenen, öğrencilerin doğru kariyer planlaması yapmasına ve rehberlik almasına yardımcı olan yenilikçi e-öğrenim ve gelişim platformu.");
   const [projectTags, setProjectTags] = useState<string[]>(["#AI", "#Kariyer", "#Danışmanlık", "#Web", "#Mobil"]);
 
-  // Model states (loaded from data)
-  const [members, setMembers] = useState<TeamMember[]>(initialMembers);
-  const [outputs, setOutputs] = useState<ProjectOutput[]>(initialOutputs);
-  const [activities, setActivities] = useState<ActivityLog[]>(initialActivities);
-  const [notes, setNotes] = useState<TeamNote[]>(initialNotes);
-  const [tasks, setTasks] = useState<TaskItem[]>(initialTasks);
+  // Model states (loaded from data with safe localStorage persistence)
+  const [members, setMembers] = useState<TeamMember[]>(() => {
+    const saved = localStorage.getItem('novas_members');
+    return saved ? JSON.parse(saved) : initialMembers;
+  });
+  const [outputs, setOutputs] = useState<ProjectOutput[]>(() => {
+    const saved = localStorage.getItem('novas_outputs');
+    return saved ? JSON.parse(saved) : initialOutputs;
+  });
+  const [activities, setActivities] = useState<ActivityLog[]>(() => {
+    const saved = localStorage.getItem('novas_activities');
+    return saved ? JSON.parse(saved) : initialActivities;
+  });
+  const [notes, setNotes] = useState<TeamNote[]>(() => {
+    const saved = localStorage.getItem('novas_notes');
+    return saved ? JSON.parse(saved) : initialNotes;
+  });
+  const [tasks, setTasks] = useState<TaskItem[]>(() => {
+    const saved = localStorage.getItem('novas_tasks');
+    return saved ? JSON.parse(saved) : initialTasks;
+  });
+
+  // Effects to synchronize states with localStorage
+  useEffect(() => {
+    localStorage.setItem('novas_members', JSON.stringify(members));
+  }, [members]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_outputs', JSON.stringify(outputs));
+  }, [outputs]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_activities', JSON.stringify(activities));
+  }, [activities]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_notes', JSON.stringify(notes));
+  }, [notes]);
+
+  useEffect(() => {
+    localStorage.setItem('novas_tasks', JSON.stringify(tasks));
+  }, [tasks]);
 
   // Time stamp state
   const [currentTimeStr, setCurrentTimeStr] = useState<string>("");
@@ -261,11 +297,11 @@ export default function App() {
               />
 
               {/* Simple Project Summary block */}
-              <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 backdrop-blur-sm shadow-xl">
-                <span className="text-[10px] text-indigo-400 font-mono tracking-widest uppercase font-bold block">
+              <div className="bg-[#111111] p-5 rounded-2xl border border-[#262626] shadow-xl">
+                <span className="text-[10px] text-amber-500 font-mono tracking-widest uppercase font-bold block">
                   GENEL PROJE ÖZETİ
                 </span>
-                <p className="text-xs text-slate-400 leading-relaxed font-normal mt-2">
+                <p className="text-xs text-[#A3A3A3] leading-relaxed font-normal mt-2">
                   Bu çalışma alanı, liderlik ettiğiniz girişim projenizin tamamlanan tüm kısımlarını, analiz dokümanlarını, 
                   algoritmalarını ve sunum materyallerini tek elden yönetmenizi sağlar. Sol menü üzerinden proje görevlerini 
                   değiştirebilir, veri tabanı ve CPU simülatörünü aktif kalibre ederek canlı değişimleri takip edebilirsiniz.
@@ -349,7 +385,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070b1a] text-slate-300 antialiased font-sans flex select-none">
+    <div className="min-h-screen bg-[#0A0A0A] text-[#E0E0E0] antialiased font-sans flex select-none">
       
       {/* Absolute Left Sidebar controller */}
       <Sidebar 
@@ -365,12 +401,12 @@ export default function App() {
       <main className="flex-1 pl-64 min-h-screen flex flex-col justify-between">
         
         {/* Top Header Navigation Panel */}
-        <header className="px-8 py-5 bg-[#070b1a]/85 border-b border-slate-900 sticky top-0 backdrop-blur-md z-20 flex items-center justify-between">
+        <header className="px-8 py-5 bg-[#0A0A0A]/80 border-b border-[#262626] sticky top-0 backdrop-blur-md z-20 flex items-center justify-between">
           <div>
-            <span className="text-[10px] text-indigo-400 font-mono tracking-widest uppercase font-bold">
+            <span className="text-[10px] text-[#A3A3A3] font-mono tracking-widest uppercase font-bold">
               YÖNETİM KONTROL MERKEZİ
             </span>
-            <h1 className="text-sm font-bold text-white tracking-wide font-display mt-0.5">
+            <h1 className="text-base font-serif italic text-white tracking-wide mt-0.5">
               {activeTab === 'dashboard' ? 'Ana Yönetim Paneli' : 
                activeTab === 'team' ? 'Takım Üyeleri Kataloğu' : 
                activeTab === 'tasks' ? 'Görev Dağıtımı & Proje Planı' : 
@@ -381,23 +417,23 @@ export default function App() {
           </div>
 
           {/* Clock stats widget and Simulation Indicator on Right of Header */}
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-4 text-xs font-mono">
             {isSimulating && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono rounded-lg">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[10px] font-bold">SIM: AKTİF</span>
+              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/10 border border-amber-500/25 text-amber-500 rounded-lg">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                <span className="text-[9px] font-bold">CANLI VERİ AKIŞI</span>
               </div>
             )}
 
-            <div className="flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-lg text-slate-300 font-mono text-[11px]">
-              <Clock size={12} className="text-indigo-400" />
+            <div className="flex items-center gap-2 px-3 py-1 bg-[#121212] border border-[#262626] rounded-lg text-[#E0E0E0] text-[11px]">
+              <Clock size={12} className="text-[#A3A3A3]" />
               <span>{currentTimeStr || "05:14:21"}</span>
             </div>
           </div>
         </header>
 
         {/* Dynamic Workspace wrapper content */}
-        <div className="p-8 space-y-6 flex-1">
+        <div className="p-8 space-y-6 flex-1 bg-[#0A0A0A]">
           {/* Always show the upper visual progress steps timeline on Main Dashboard */}
           {activeTab === 'dashboard' && (
             <>
@@ -430,12 +466,12 @@ export default function App() {
         </div>
 
         {/* Footer info brand */}
-        <footer className="mx-8 py-5 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 font-mono">
+        <footer className="mx-8 py-5 border-t border-[#262626] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#525252] font-mono">
           <span>AI Girişim Takım Lideri Platformu © 2026</span>
           <div className="flex items-center gap-3 mt-2 sm:mt-0">
-            <span className="hover:text-slate-400 cursor-pointer">Kullanım Şartları</span>
+            <span className="hover:text-white cursor-pointer transition-colors">Kullanım Şartları</span>
             <span>•</span>
-            <span className="hover:text-slate-400 cursor-pointer">Veri Gizliliği</span>
+            <span className="hover:text-white cursor-pointer transition-colors">Veri Gizliliği</span>
           </div>
         </footer>
 

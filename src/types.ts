@@ -15,10 +15,11 @@ export interface ProjectOutput {
   author: string;
   file: string;
   platforms: string[];
-  type: 'pdf' | 'zip' | 'mp4' | 'link';
+  type: 'pdf' | 'zip' | 'mp4' | 'link' | 'pptx';
   description: string;
   previewImg?: string;
   timeAdded: string;
+  fileData?: string; // Base64 data-url store
 }
 
 export interface ActivityLog {

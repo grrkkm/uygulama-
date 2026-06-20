@@ -1,19 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
   --font-mono: "JetBrains Mono", monospace;
   
-  --color-brand-deep: #070b1a;
-  --color-brand-card: #0c1329;
-  --color-brand-accent: #6366f1;
+  --color-brand-deep: #0A0A0A;
+  --color-brand-card: #121212;
+  --color-brand-accent: #f59e0b;
 }
 
 body {
-  background-color: #070b1a;
-  color: #cbd5e1;
+  background-color: #0A0A0A;
+  color: #E0E0E0;
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
@@ -25,14 +25,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #070b1a;
+  background: #0A0A0A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e2946;
+  background: #262626;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #312e81;
+  background: #404040;
 }

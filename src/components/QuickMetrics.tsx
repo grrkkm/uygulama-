@@ -22,54 +22,54 @@ export default function QuickMetrics({
       value: `${memberCount}`,
       sub: "Aktif Katılımcı",
       icon: Users2,
-      color: "text-blue-400 bg-blue-500/10 border-blue-500/20"
+      accent: "text-amber-500"
     },
     {
       label: "Tamamlanan Görev",
       value: `${completedTasksCount}/${totalTasksCount}`,
       sub: "Proje Görevleri",
       icon: CheckCircle2,
-      color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+      accent: "text-amber-500"
     },
     {
       label: "Toplam Çıktı",
       value: `${totalOutputsCount}`,
       sub: "Üretilen Rapor/Dosya",
       icon: FolderOpen,
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20"
+      accent: "text-amber-500"
     },
     {
       label: "Proje Tamamlama",
       value: `%${Math.round(completionPercentage)}`,
       sub: "Genel İlerleme",
       icon: Sparkles,
-      color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20"
+      accent: "text-amber-500 animate-pulse"
     }
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 gap-4">
       {metrics.map((metric, idx) => {
         const Icon = metric.icon;
         return (
           <div 
             key={idx} 
-            className={`p-4 rounded-xl border backdrop-blur-sm shadow-md transition-all duration-300 hover:-translate-y-1 ${metric.color}`}
+            className="p-4 bg-[#111111] border border-[#262626] rounded-xl shadow-lg transition-all duration-300 hover:border-amber-500/20"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="text-[10px] text-slate-400 font-mono tracking-wider uppercase block">
+                <span className="text-[10px] text-[#737373] font-mono tracking-wider uppercase block">
                   {metric.label}
                 </span>
-                <span className="text-xl font-bold text-white font-mono block mt-1 tracking-tight">
+                <span className="text-lg font-serif italic text-white block mt-1 tracking-tight">
                   {metric.value}
                 </span>
-                <span className="text-[10px] text-slate-400 font-normal mt-0.5 block">
+                <span className="text-[10px] text-[#525252] font-mono mt-0.5 block">
                   {metric.sub}
                 </span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-900/60 flex items-center justify-center shrink-0">
-                <Icon size={18} />
+              <div className={`p-2 rounded-lg bg-[#171717] border border-[#262626] ${metric.accent} flex items-center justify-center shrink-0`}>
+                <Icon size={14} />
               </div>
             </div>
           </div>
